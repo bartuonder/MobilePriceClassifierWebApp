@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mobile Price Classifier</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <h1>Mobile Price Classifier</h1>
+          <p>20 özelliği gir, model fiyat aralığını tahmin etsin.</p>
+        </div>
+        <div class="chip" id="status-chip">Hazır</div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>Girdi Özellikleri</h2>
+          <form id="predictForm" class="form-grid">
+            <div class="field">
+              <label for="battery_power">battery_power</label>
+              <input id="battery_power" name="battery_power" type="number" min="501" max="1998" step="any" required />
+            </div>
+            <div class="field">
+              <label for="blue">blue</label>
+              <input id="blue" name="blue" type="number" min="0" max="1" step="any" required />
+            </div>
+            <div class="field">
+              <label for="clock_speed">clock_speed</label>
+              <input id="clock_speed" name="clock_speed" type="number" min="0.5" max="3" step="any" required />
+            </div>
+            <div class="field">
+              <label for="dual_sim">dual_sim</label>
+              <input id="dual_sim" name="dual_sim" type="number" min="0" max="1" step="any" required />
+            </div>
+            <div class="field">
+              <label for="fc">fc</label>
+              <input id="fc" name="fc" type="number" min="0" max="19" step="any" required />
+            </div>
+            <div class="field">
+              <label for="four_g">four_g</label>
+              <input id="four_g" name="four_g" type="number" min="0" max="1" step="any" required />
+            </div>
+            <div class="field">
+              <label for="int_memory">int_memory</label>
+              <input id="int_memory" name="int_memory" type="number" min="2" max="64" step="any" required />
+            </div>
+            <div class="field">
+              <label for="m_depth">m_depth</label>
+              <input id="m_depth" name="m_depth" type="number" min="0.1" max="1" step="any" required />
+            </div>
+            <div class="field">
+              <label for="mobile_wt">mobile_wt</label>
+              <input id="mobile_wt" name="mobile_wt" type="number" min="80" max="200" step="any" required />
+            </div>
+            <div class="field">
+              <label for="n_cores">n_cores</label>
+              <input id="n_cores" name="n_cores" type="number" min="1" max="8" step="any" required />
+            </div>
+            <div class="field">
+              <label for="pc">pc</label>
+              <input id="pc" name="pc" type="number" min="0" max="20" step="any" required />
+            </div>
+            <div class="field">
+              <label for="px_height">px_height</label>
+              <input id="px_height" name="px_height" type="number" min="0" max="1960" step="any" required />
+            </div>
+            <div class="field">
+              <label for="px_width">px_width</label>
+              <input id="px_width" name="px_width" type="number" min="500" max="1998" step="any" required />
+            </div>
+            <div class="field">
+              <label for="ram">ram</label>
+              <input id="ram" name="ram" type="number" min="256" max="3998" step="any" required />
+            </div>
+            <div class="field">
+              <label for="sc_h">sc_h</label>
+              <input id="sc_h" name="sc_h" type="number" min="5" max="19" step="any" required />
+            </div>
+            <div class="field">
+              <label for="sc_w">sc_w</label>
+              <input id="sc_w" name="sc_w" type="number" min="0" max="18" step="any" required />
+            </div>
+            <div class="field">
+              <label for="talk_time">talk_time</label>
+              <input id="talk_time" name="talk_time" type="number" min="2" max="20" step="any" required />
+            </div>
+            <div class="field">
+              <label for="three_g">three_g</label>
+              <input id="three_g" name="three_g" type="number" min="0" max="1" step="any" required />
+            </div>
+            <div class="field">
+              <label for="touch_screen">touch_screen</label>
+              <input id="touch_screen" name="touch_screen" type="number" min="0" max="1" step="any" required />
+            </div>
+            <div class="field">
+              <label for="wifi">wifi</label>
+              <input id="wifi" name="wifi" type="number" min="0" max="1" step="any" required />
+            </div>
+
+            <div class="actions">
+              <button class="btn" type="submit">Tahmin Et</button>
+              <div class="hint">Model: `model.pth`, Preprocess: `scaler.joblib`</div>
+            </div>
+          </form>
+
+          <div id="errorBox" class="error" hidden></div>
+        </section>
+
+        <section class="card result-card">
+          <h2>Tahmin Sonucu</h2>
+
+          <div class="result">
+            <div class="result-label">Tahmin</div>
+            <div class="result-value" id="predictedLabel">-</div>
+          </div>
+
+          <div class="bars" id="probBars"></div>
+
+          <div class="meta">
+            <div class="meta-row">
+              <div class="meta-k">API</div>
+              <div class="meta-v">`POST /api/predict`</div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-k">Sonuçlar</div>
+              <div class="meta-v">SQLite: `app.db`</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
+
